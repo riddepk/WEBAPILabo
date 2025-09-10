@@ -9,8 +9,8 @@ using TF_IOT2025_DemoJwt_API.Utils;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-
 builder.Services.AddControllers();
+
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 
@@ -21,14 +21,14 @@ builder.Services.AddSwaggerGen(c =>
     var securitySchema = new OpenApiSecurityScheme
     {
         Description = "JWT Authorization header",
-        Name = "Authorization",
-        In = ParameterLocation.Header,
-        Type = SecuritySchemeType.Http,
+        Name   = "Authorization",
+        In     = ParameterLocation.Header,
+        Type   = SecuritySchemeType.Http,
         Scheme = "bearer",
         Reference = new OpenApiReference
         {
             Type = ReferenceType.SecurityScheme,
-            Id = "Bearer"
+            Id   = "Bearer"
         }
     };
 
@@ -92,11 +92,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseAuthentication();
-
 app.UseAuthorization();
-
 app.UseCors();
-
 app.MapControllers();
-
 app.Run();

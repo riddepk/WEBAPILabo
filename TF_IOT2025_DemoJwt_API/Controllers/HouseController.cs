@@ -34,7 +34,7 @@ namespace TF_IOT2025_DemoJwt_API.Controllers
             return Ok(houses);
         }
 
-        [Authorize("auth")]
+        [Authorize("Auth")]
         [HttpPost]
         public IActionResult AddHouse([FromBody] HouseAddDto dto)
         {
@@ -44,7 +44,10 @@ namespace TF_IOT2025_DemoJwt_API.Controllers
             {
                 // si elle n'existe pas je l'enregistre dans la DB
                 house = _context.Add(
-                    new House { Name = dto.Name }
+                    new House { Name = dto.Name,
+                    IPV4 =dto.IPV4,
+                    IsActive = dto.IsActive
+                    }
                 ).Entity;
                 _context.SaveChanges();
             }
@@ -60,5 +63,23 @@ namespace TF_IOT2025_DemoJwt_API.Controllers
             _context.SaveChanges();
             return Created();
         }
+
+
+        [HttpGet("User")]
+        public async Task<ActionResult<IEnumerable<UserDTO>>> GetAllUsers()
+        {
+            var users = await _context.Users
+                .Include(u => u.Houses)
+                .Select(u => new UserDTO
+                {
+                    Id = u.Id,
+                    role = u.Role.ToString(),
+                    Username = u.Username,
+                })
+                .ToListAsync();
+
+            return Ok(users);
+        }
+
     }
 }

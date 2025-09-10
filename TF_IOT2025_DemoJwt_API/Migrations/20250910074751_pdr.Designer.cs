@@ -11,7 +11,7 @@ using TF_IOT2025_DemoJwt_API.Entities.Contexts;
 namespace TF_IOT2025_DemoJwt_API.Migrations
 {
     [DbContext(typeof(MyDbContext))]
-    [Migration("20250909111305_pdr")]
+    [Migration("20250910074751_pdr")]
     partial class pdr
     {
         /// <inheritdoc />

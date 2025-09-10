@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using TF_IOT2025_DemoJwt_API.Entities;
 using TF_IOT2025_DemoJwt_API.Enums;
 
 namespace TF_IOT2025_DemoJwt_API.Dtos
@@ -8,6 +9,7 @@ namespace TF_IOT2025_DemoJwt_API.Dtos
         public int Id { get; set; }
         public string Username { get; set; } = null!;
         public string role { get; set; } = null!;
+        
     }
 
     public class UserTokenDTO
