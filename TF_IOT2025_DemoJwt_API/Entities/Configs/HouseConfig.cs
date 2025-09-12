@@ -15,6 +15,9 @@ namespace TF_IOT2025_DemoJwt_API.Entities.Configs
             builder.HasMany(h => h.Users)
                    .WithMany(u => u.Houses);
 
+            builder.HasMany(h => h.ArduinoSensors)
+                   .WithOne(S => S.HouseOwner);
+
             builder.HasIndex(h => h.Name).IsUnique();
         }
     }

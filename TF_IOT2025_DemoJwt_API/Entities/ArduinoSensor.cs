@@ -9,7 +9,7 @@
         public DateTime? LastUpdated { get; set; } = null!;
         public string? Category { get; set; }
 
-        public int HouseOwner { get; set; }
+        public House HouseOwner { get; set; }
 
     }
 }
